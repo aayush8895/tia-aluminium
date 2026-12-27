@@ -1,0 +1,29 @@
+name: Mirror to tia-aluminium.github.io
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Push to mirror repo
+        env:
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+        run: |
+          git rm -r --cached .github >/dev/null
+          rm -rf .github
+          # Publish the site as a single commit, so the public mirror carries no history.
+          export GIT_AUTHOR_NAME="aayush8895" GIT_AUTHOR_EMAIL="aayush8895@gmail.com"
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          SNAPSHOT=$(git commit-tree "$(git write-tree)" -m "Mirror sync (excludes .github)")
+          git remote add mirror "https://tia-aluminium:${MIRROR_TOKEN}@github.com/tia-aluminium/tia-aluminium.github.io.git"
+          git push mirror "$SNAPSHOT:refs/heads/main" --force
