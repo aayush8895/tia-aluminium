@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tia-aluminium.github.io/sitemap.xml

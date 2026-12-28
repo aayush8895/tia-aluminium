@@ -11,7 +11,7 @@ directly instead of pasting code into the browser editor.
 
 Editing `Code.gs` and running `clasp push` is **not enough** — it only
 updates the editor's saved source. The live `/exec` URL embedded in
-`index.html` (`RFQ_ENDPOINT`) stays pinned to whatever *version* it
+`site.js` (`RFQ_ENDPOINT`) stays pinned to whatever *version* it
 was last deployed at. Three steps, every time:
 
 ```bash
@@ -31,7 +31,7 @@ clasp redeploy <deploymentId> -V <N> -d "short description"
 `<deploymentId>` is the long `AKfycb...` string — it's the same one
 that appears in the live URL
 (`https://script.google.com/macros/s/<deploymentId>/exec`), i.e. the
-current value of `RFQ_ENDPOINT` in `index.html`. Find it (or confirm
+current value of `RFQ_ENDPOINT` in `site.js`. Find it (or confirm
 which deployment is active) with:
 
 ```bash
@@ -40,7 +40,7 @@ clasp list-deployments
 
 This lists every deployment ever created for the project, each
 tagged with the version it's currently serving (e.g. `@7`). The one
-matching the URL in `index.html` is the one to `redeploy`.
+matching the URL in `site.js` is the one to `redeploy`.
 
 ## Redeploy vs. deploy — don't mix these up
 
@@ -50,7 +50,7 @@ matching the URL in `index.html` is the one to `redeploy`.
 - `clasp create-deployment` (`clasp deploy`) — creates a **brand
   new** deployment with a **different** `/exec` URL. Only use this
   if you actually need a new URL; if you do, `RFQ_ENDPOINT` in
-  `index.html` must be updated to match, or the live site keeps
+  `site.js` must be updated to match, or the live site keeps
   talking to the old one.
 
 ## Verifying a change actually went live
